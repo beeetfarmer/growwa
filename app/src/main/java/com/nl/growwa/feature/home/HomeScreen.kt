@@ -426,7 +426,7 @@ fun HomeScreen(
             }
         }
 
-        if (!editing && drag == null) {
+        if (settings.showSidebar && !editing && drag == null) {
             Sidebar(
                 apps = apps,
                 tokens = settings.sidebarApps,

@@ -76,6 +76,7 @@ data class LauncherSettings(
     val dockDynamicSize: Boolean = true,
     /** Tray height in dp, used when [dockDynamicSize] is off. */
     val dockHeightDp: Float = 90f,
+    val showSidebar: Boolean = true,
     val sidebarApps: List<String> = emptyList(),
     /** 0–1 along the handle's travel, top to bottom. */
     val sidebarAnchor: Float = 0.34f,
@@ -132,6 +133,7 @@ class SettingsRepository(private val context: Context) {
         val dockTransparency = floatPreferencesKey("dock_transparency")
         val dockDynamicSize = booleanPreferencesKey("dock_dynamic_size")
         val dockHeightDp = floatPreferencesKey("dock_height_dp")
+        val showSidebar = booleanPreferencesKey("show_sidebar")
         val sidebarApps = stringPreferencesKey("sidebar_apps")
         val sidebarAnchor = floatPreferencesKey("sidebar_anchor")
     }
@@ -178,6 +180,7 @@ class SettingsRepository(private val context: Context) {
             dockDynamicSize = p[Keys.dockDynamicSize] ?: d.dockDynamicSize,
             dockHeightDp = (p[Keys.dockHeightDp] ?: d.dockHeightDp)
                 .coerceIn(LauncherSettings.MIN_DOCK_HEIGHT_DP, LauncherSettings.MAX_DOCK_HEIGHT_DP),
+            showSidebar = p[Keys.showSidebar] ?: d.showSidebar,
             sidebarApps = decodeSidebar(p[Keys.sidebarApps]),
             sidebarAnchor = (p[Keys.sidebarAnchor] ?: d.sidebarAnchor).coerceIn(0f, 1f),
         )
@@ -215,6 +218,7 @@ class SettingsRepository(private val context: Context) {
             p[Keys.dockDynamicSize] = next.dockDynamicSize
             p[Keys.dockHeightDp] = next.dockHeightDp
                 .coerceIn(LauncherSettings.MIN_DOCK_HEIGHT_DP, LauncherSettings.MAX_DOCK_HEIGHT_DP)
+            p[Keys.showSidebar] = next.showSidebar
             p[Keys.sidebarApps] = next.sidebarApps
                 .distinct()
                 .take(LauncherSettings.MAX_SIDEBAR)

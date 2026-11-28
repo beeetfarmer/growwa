@@ -233,7 +233,13 @@ fun SettingsScreen(
             }
 
             SettingsGroup("Sidebar") {
-                SidebarApps(settings, apps, onUpdate)
+                SwitchRow(Icons.Default.ViewColumn, "Show sidebar", settings.showSidebar) { v ->
+                    onUpdate { it.copy(showSidebar = v) }
+                }
+                if (settings.showSidebar) {
+                    Divider()
+                    SidebarApps(settings, apps, onUpdate)
+                }
             }
 
             SettingsGroup("File search") {
