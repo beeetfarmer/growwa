@@ -149,7 +149,9 @@ class AppRepository(
     fun uninstall(app: AppInfo) {
         runCatching {
             appContext.startActivity(
+                // EXTRA_USER scopes the uninstall to the app's own profile (e.g. private space).
                 Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.key.packageName}"))
+                    .putExtra(Intent.EXTRA_USER, app.userHandle)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
