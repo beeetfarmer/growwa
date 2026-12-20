@@ -1,6 +1,6 @@
 name: Checks
 
-# Every push to dev, and every pull request into dev. Releases are built and signed locally.
+# Every push to dev, and every pull request into dev. release.yml runs these too before a release.
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
   pull_request:
     branches: [dev]
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
   group: ci-${{ github.ref }}
